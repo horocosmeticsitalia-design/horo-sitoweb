@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HORO AI — La storia che devi leggere</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #0D0D0D;
+      --black-deep:  #1A1A2E;
+      --gold:        #B8935A;
+      --gold-light:  #D4B896;
+      --gold-hi:     #E0C992;
+      --cream:       #F5F0E8;
+      --cream-soft:  #F8F6F2;
+      --white:       #FFFFFF;
+      --grey-text:   #888888;
+      --grey-border: #CCCCCC;
+      --grey-dark:   #555555;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; }
+
+    /* ── HEADER ──────────────────────────────────────────── */
+    .site-header {
+      background: var(--black);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { display:flex; flex-direction:column; gap:1px; text-decoration:none; }
+    .logo-horo { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.6rem; color:var(--gold); line-height:1; letter-spacing:0.05em; }
+    .logo-sub { font-size:0.6rem; letter-spacing:0.3em; color:var(--cream); text-transform:uppercase; font-weight:400; }
+
+    /* ── ARTICLE LAYOUT ──────────────────────────────────── */
+    .article-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 70px 40px 80px;
+    }
+
+    /* ── KICKER ──────────────────────────────────────────── */
+    .kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .kicker::after { content:''; flex:1; height:1px; background:var(--gold); opacity:0.3; }
+
+    /* ── TYPOGRAPHY ──────────────────────────────────────── */
+    .article-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.18;
+      color: var(--black);
+      margin-bottom: 36px;
+      letter-spacing: -0.01em;
+    }
+    .article-body p {
+      font-size: clamp(1rem, 1.8vw, 1.1rem);
+      line-height: 1.82;
+      color: #2a2a2a;
+      margin-bottom: 24px;
+    }
+    .article-body p:last-child { margin-bottom: 0; }
+    .article-body strong { font-weight: 600; color: var(--black); }
+
+    /* ── SECTION DIVIDER ─────────────────────────────────── */
+    .section-div {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0;
+    }
+    .section-div::before, .section-div::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--grey-border);
+    }
+    .section-div span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      white-space: nowrap;
+    }
+
+    /* ── PULL QUOTE ──────────────────────────────────────── */
+    .pull-quote {
+      border-left: 4px solid var(--gold);
+      padding: 28px 36px;
+      margin: 50px 0;
+      background: var(--cream-soft);
+    }
+    .pull-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.45;
+      color: var(--black);
+      margin: 0 !important;
+    }
+    .pull-quote-gold {
+      border: none;
+      background: transparent;
+      padding: 40px 0;
+      text-align: center;
+    }
+    .pull-quote-gold p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: normal;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--gold) !important;
+      line-height: 1.35;
+    }
+
+    /* ── SECTION HEADLINE ────────────────────────────────── */
+    .section-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 24px;
+      margin-top: 52px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── CHAT WIDGET (large) ─────────────────────────────── */
+    .chat-block {
+      margin: 50px 0;
+    }
+    .chat-block-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .chat-widget {
+      background: var(--black-deep);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .chat-topbar {
+      background: #111123;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid rgba(184,147,90,0.2);
+    }
+    .chat-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hi) 100%);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .chat-avatar span { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.1rem; color:var(--black); }
+    .chat-info { flex:1; }
+    .chat-info strong { display:block; font-size:0.88rem; font-weight:600; color:var(--cream); letter-spacing:0.04em; }
+    .chat-status { font-size:0.72rem; color:var(--gold); display:flex; align-items:center; gap:5px; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:#4CAF50; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    .chat-body {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .chat-ts { text-align:center; font-size:0.65rem; color:rgba(245,240,232,0.3); letter-spacing:0.08em; text-transform:uppercase; }
+    .bubble { max-width:82%; border-radius:6px; padding:14px 18px; font-size:0.88rem; line-height:1.6; }
+    .bubble-user { align-self:flex-end; background:#2C2C40; color:var(--cream); }
+    .bubble-ai { align-self:flex-start; background:transparent; border:1px solid var(--gold); color:var(--cream); }
+    .bubble-ai .ai-label { font-size:0.65rem; font-weight:600; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; margin-bottom:10px; }
+    .formula-block { display:flex; flex-direction:column; gap:6px; }
+    .formula-row { display:flex; gap:10px; align-items:baseline; }
+    .formula-row .label { font-size:0.7rem; font-weight:600; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; min-width:90px; flex-shrink:0; }
+    .formula-row .val { font-size:0.86rem; color:var(--cream); }
+    .formula-divider { border:none; border-top:1px solid rgba(184,147,90,0.25); margin:7px 0; }
+    .bubble-ai .note { margin-top:10px; font-size:0.76rem; color:var(--gold-light); font-style:italic; }
+    .typing-dots { align-self:flex-start; display:flex; gap:5px; padding:14px 18px; background:transparent; border:1px solid rgba(184,147,90,0.3); border-radius:6px; }
+    .typing-dots span { width:7px; height:7px; border-radius:50%; background:var(--gold); animation:bounce 1.2s infinite; }
+    .typing-dots span:nth-child(2){animation-delay:0.2s}
+    .typing-dots span:nth-child(3){animation-delay:0.4s}
+    @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+    /* ── TESTIMONIALS BLOCK ──────────────────────────────── */
+    .testimonials-block {
+      margin: 60px -40px;
+      background: var(--cream-soft);
+      padding: 60px 40px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .testi-card {
+      border: 1px solid rgba(184,147,90,0.3);
+      border-radius: 4px;
+      padding: 28px;
+      background: var(--white);
+    }
+    .testi-card blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .testi-card blockquote::before { content:'"'; color:var(--gold); }
+    .testi-card blockquote::after  { content:'"'; color:var(--gold); }
+    .testi-author { font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--grey-dark); }
+    .testi-city { font-weight:400; color:var(--grey-text); }
+
+    /* ── LIST ITEMS ──────────────────────────────────────── */
+    .styled-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    .styled-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: clamp(1rem, 1.8vw, 1.05rem);
+      line-height: 1.7;
+      color: #2a2a2a;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eeeeee;
+    }
+    .styled-list li:last-child { border-bottom: none; margin-bottom:0; padding-bottom:0; }
+    .styled-list li::before { content:'—'; color:var(--gold); font-weight:600; flex-shrink:0; margin-top:1px; }
+
+    /* ── CTA SECTION ─────────────────────────────────────── */
+    .cta-section {
+      background: var(--black);
+      padding: 90px 40px;
+      text-align: center;
+    }
+    .cta-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(184,147,90,0.6);
+      margin-bottom: 24px;
+    }
+    .cta-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 40px;
+      letter-spacing: -0.01em;
+    }
+    .two-paths {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      text-align: left;
+    }
+    .path-card {
+      padding: 28px;
+      border-radius: 4px;
+    }
+    .path-card.path-old {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .path-card.path-new {
+      background: rgba(184,147,90,0.08);
+      border: 1px solid rgba(184,147,90,0.35);
+    }
+    .path-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .path-old h3 { color: rgba(245,240,232,0.4); }
+    .path-new h3 { color: var(--gold); }
+    .path-card ul { list-style: none; padding:0; }
+    .path-card ul li {
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: rgba(245,240,232,0.5);
+      padding: 5px 0;
+      display: flex;
+      gap: 8px;
+    }
+    .path-card ul li::before { content:'·'; flex-shrink:0; color: rgba(184,147,90,0.5); font-size:1.2em; }
+    .path-new ul li { color: rgba(245,240,232,0.75); }
+    .path-new ul li::before { color: var(--gold); }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-primary-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 20px 64px;
+      border-radius: 4px;
+      transition: background 0.25s, transform 0.18s, box-shadow 0.25s;
+      box-shadow: 0 8px 28px rgba(184,147,90,0.25);
+    }
+    .btn-primary-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(184,147,90,0.4);
+    }
+    .btn-secondary-cta {
+      display: inline-block;
+      background: transparent;
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 13px 36px;
+      border: 1px solid rgba(245,240,232,0.3);
+      border-radius: 4px;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-secondary-cta:hover { border-color: rgba(245,240,232,0.6); color: var(--cream); }
+    .cta-note { font-size:0.76rem; color:rgba(245,240,232,0.3); margin-top:10px; }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    .site-footer { background:var(--black); border-top:1px solid rgba(184,147,90,0.1); padding:40px; text-align:center; }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:0.95rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:14px; }
+    .footer-links { display:flex; justify-content:center; gap:24px; margin-bottom:14px; }
+    .footer-links a { font-size:0.75rem; color:var(--grey-text); text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--gold-light); }
+    .footer-copy { font-size:0.72rem; color:#555; }
+
+    /* ── FADE-IN ──────────────────────────────────────────── */
+    .fade-in { opacity:0; transform:translateY(22px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .site-header { padding:0 20px; }
+      .article-wrap { padding:50px 24px 60px; }
+      .testimonials-block { margin:50px -24px; padding:50px 24px; }
+      .testimonials-grid { grid-template-columns:1fr; }
+      .two-paths { grid-template-columns:1fr; }
+      .cta-section { padding:70px 24px; }
+      .btn-primary-cta { padding:18px 40px; width:100%; text-align:center; }
+      .btn-secondary-cta { width:100%; text-align:center; }
+      .pull-quote { padding:22px 22px; margin:40px 0; }
+      .site-footer { padding:36px 20px; }
+      .footer-links { flex-direction:column; gap:10px; align-items:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="HORO AI">
+      <span class="logo-horo">HORO</span>
+      <span class="logo-sub">AI Assistant</span>
+    </a>
+  </header>
+
+  <!-- ARTICLE CONTENT -->
+  <article>
+    <div class="article-wrap">
+
+      <!-- KICKER -->
+      <p class="kicker fade-in">HORO AI — La storia</p>
+
+      <!-- HEADLINE -->
+      <h1 class="article-h1 fade-in">Ciao, ti devo raccontare una cosa.</h1>
+
+      <!-- SECTION 1: HOOK -->
+      <div class="article-body">
+        <p class="fade-in">
+          Qualche mese fa stavo parlando con un parrucchiere — uno bravo, con il salone pieno, 15 anni di esperienza. Mi ha detto una frase che mi è rimasta in testa: <strong>"Sai qual è il mio problema? Non è la tecnica. È che ogni volta che ho un caso complesso — un viraggio, un biondo che non viene, una cliente con i capelli distrutti — mi ritrovo a perdere 20 minuti a cercare risposte. Apro WhatsApp, scrivo nel gruppo, aspetto. A volte nessuno risponde. A volte mi danno tre risposte diverse. E intanto la cliente è lì che mi guarda."</strong>
+        </p>
+        <p class="fade-in">
+          Ti è mai capitato?
+        </p>
+        <p class="fade-in">
+          Google ti dà articoli di 5 anni fa. I gruppi Facebook sono pieni di opinioni, non di formule. Il tecnico del brand ti risponde quando gli pare. E il tuo collega esperto non è sempre disponibile.
+        </p>
+        <p class="fade-in">
+          Risultato? Vai a intuito. A volte funziona. A volte no. E quando non funziona, il danno non è solo tecnico. È di fiducia.
+        </p>
+      </div>
+
+      <!-- SECTION DIV -->
+      <div class="section-div fade-in"><span>il problema</span></div>
+
+      <!-- SECTION 2: AGITATION -->
+      <div class="pull-quote-gold fade-in">
+        <p>20 minuti a cercare risposte = 20 minuti che non fatturi.</p>
+      </div>
+
+      <div class="article-body">
+        <p class="fade-in">
+          Non è solo il tempo. È l'energia. Ogni caso incerto ti lascia un residuo di dubbio — hai fatto la cosa giusta? Avresti potuto fare di meglio? E se hai un team, la situazione si moltiplica: le assistenti che fanno domande, i nuovi collaboratori che sbagliano le dosi, i casi difficili che arrivano proprio nei momenti più frenetici.
+        </p>
+        <p class="fade-in">
+          Ho parlato con decine di parrucchieri. E il pattern è sempre lo stesso:
+        </p>
+
+        <ul class="styled-list fade-in">
+          <li>Cerchi risposte nei posti sbagliati — e le trovi tarde, incomplete, o contraddittorie</li>
+          <li>Perdi tempo prezioso che potresti usare per il cliente davanti a te</li>
+          <li>Gli errori del team costano — in prodotti, in ripassi, in clienti che non tornano</li>
+          <li>Non dormi tranquillo prima di un caso difficile che sai già che ti farà cercare su Google</li>
+        </ul>
+
+        <div class="pull-quote fade-in">
+          <p>La conoscenza esiste. Il problema è che non è accessibile nel momento in cui ti serve.</p>
+        </div>
+
+        <p class="fade-in">
+          I tecnici dei brand sanno tutto, ma rispondono quando gli pare. I colleghi esperti hanno le risposte, ma non sono in salone con te. Google ha informazioni, ma non sa niente del tuo caso specifico, dei tuoi prodotti, della storia dei capelli di quella cliente.
+        </p>
+      </div>
+
+      <!-- SECTION DIV -->
+      <div class="section-div fade-in"><span>la soluzione</span></div>
+
+      <!-- SECTION 3: SOLUTION -->
+      <h2 class="section-h2 fade-in">Così è nata HORO AI.</h2>
+
+      <div class="article-body">
+        <p class="fade-in">
+          HORO AI nasce da una domanda semplice: <strong>cosa succederebbe se il tecnico esperto più disponibile del mondo fosse sempre in salone con te?</strong>
+        </p>
+        <p class="fade-in">
+          Non un chatbot generico. Non un'enciclopedia online. Un sistema addestrato specificamente sul mondo del salone — su centinaia di casi reali di colorazione, correzione, trattamento, viraggio. Con un focus su quello che ai parrucchieri serve davvero: formule in grammi, tempi di posa, ossidanti, step by step.
+        </p>
+        <p class="fade-in">
+          Il risultato? Descrivi il caso. Ricevi la risposta. In secondi.
+        </p>
+      </div>
+
+      <!-- CHAT WIDGET LARGE -->
+      <div class="chat-block fade-in">
+        <p class="chat-block-label">Esempio reale — prova tu stesso</p>
+        <div class="chat-widget" role="img" aria-label="Demo chat HORO AI">
+          <div class="chat-topbar">
+            <div class="chat-avatar"><span>H</span></div>
+            <div class="chat-info">
+              <strong>HORO AI</strong>
+              <div class="chat-status"><span class="status-dot"></span>Online ora</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-ts">Oggi — 19:32</div>
+            <div class="bubble bubble-user">
+              Ho una cliente con capello naturale 6, è stato trattato con cheratina 3 mesi fa. Vuole un caramel balayage caldo. Come imposto il lavoro?
+            </div>
+            <div class="typing-dots" id="typing-funnel"><span></span><span></span><span></span></div>
+            <div class="bubble bubble-ai" id="resp-funnel" style="display:none;">
+              <div class="ai-label">HORO AI — Piano tecnico completo</div>
+              <div class="formula-block">
+                <div class="formula-row">
+                  <span class="label">Step 1</span>
+                  <span class="val">Decolorazione — Polvere blu 20g + 20 vol 40g — solo sulle lunghezze (sfumatura libera)</span>
+                </div>
+                <hr class="formula-divider"/>
+                <div class="formula-row">
+                  <span class="label">Posa step 1</span>
+                  <span class="val">18–22 min — controlla ogni 5 min, obiettivo: giallo paglierino</span>
+                </div>
+                <hr class="formula-divider"/>
+                <div class="formula-row">
+                  <span class="label">Step 2</span>
+                  <span class="val">Tono caramel: 8.43 + 8.34 — 20g + 15g + 9 vol 70g</span>
+                </div>
+                <div class="formula-row">
+                  <span class="label">Posa step 2</span>
+                  <span class="val">25 min in calore (acceleratore o casco) — per penetrazione su cheratina</span>
+                </div>
+                <hr class="formula-divider"/>
+                <div class="formula-row">
+                  <span class="label">Finitura</span>
+                  <span class="val">Maschera nutriente 10 min + siero protettivo prima del phon</span>
+                </div>
+              </div>
+              <p class="note">⚠ Cheratina: la struttura è più compatta — il tono assorbirà in modo uniforme ma meno intenso. Se il risultato finale appare troppo freddo, aggiungi 0.3 di oro nella formula step 2.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <p class="fade-in">
+          Non è magia. È conoscenza tecnica strutturata, accessibile nel momento esatto in cui ne hai bisogno. Nessuna ricerca, nessuna attesa, nessuna risposta vaga.
+        </p>
+        <p class="fade-in">
+          E non è solo per la colorazione. HORO AI risponde su correzioni, trattamenti, listini, piani promo, gestione agenda, protocolli per il team. È un assistente verticale — costruito per il tuo lavoro.
+        </p>
+      </div>
+
+    </div><!-- /article-wrap -->
+
+    <!-- TESTIMONIALS (full-width section) -->
+    <div class="testimonials-block">
+      <div style="max-width:740px; margin:0 auto;">
+        <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;" class="fade-in">Chi lo ha già provato</p>
+        <div class="testimonials-grid">
+          <div class="testi-card fade-in">
+            <blockquote>La uso ogni giorno per i casi difficili. Prima perdevo tempo a cercare, adesso ho la risposta in 10 secondi. Il mio salone è più veloce e faccio meno errori.</blockquote>
+            <p class="testi-author">Marco F. <span class="testi-city">— Milano</span></p>
+          </div>
+          <div class="testi-card fade-in">
+            <blockquote>Ho provato a usarla per un viraggio che mi preoccupava. Mi ha dato il piano step by step con le dosi esatte. Ha funzionato al primo colpo. Non mi era mai capitato su un caso così.</blockquote>
+            <p class="testi-author">Silvia R. <span class="testi-city">— Bologna</span></p>
+          </div>
+          <div class="testi-card fade-in">
+            <blockquote>La mia assistente la usa per le domande di base — mi ha liberato da un sacco di interruzioni. E per i casi complessi la uso io. È come avere sempre un secondo esperto in salone.</blockquote>
+            <p class="testi-author">Luca M. <span class="testi-city">— Verona</span></p>
+          </div>
+          <div class="testi-card fade-in">
+            <blockquote>Scettica all'inizio. Poi l'ho usata per un biondo impossibile — capelli con 4 decolorazioni pregresse, cliente delicatissima. La formula era precisa. Ora non ne faccio a meno.</blockquote>
+            <p class="testi-author">Alessia T. <span class="testi-city">— Brescia</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <p class="cta-eyebrow fade-in">La scelta</p>
+    <h2 class="cta-h2 fade-in">La scelta è tua.</h2>
+
+    <div class="two-paths fade-in">
+      <div class="path-card path-old">
+        <h3>Continuare come prima</h3>
+        <ul>
+          <li>WhatsApp — aspetti, nessuno risponde</li>
+          <li>Google — articoli vecchi, nessuna formula</li>
+          <li>Il tecnico del brand — domani, forse</li>
+          <li>Vai a intuito — e preghi che vada bene</li>
+          <li>20 minuti persi per ogni caso difficile</li>
+        </ul>
+      </div>
+      <div class="path-card path-new">
+        <h3>Provare HORO AI gratis</h3>
+        <ul>
+          <li>Risposta in 5 secondi — formula in grammi</li>
+          <li>Disponibile 24/7 — anche alle 10 di sera</li>
+          <li>Addestrata su casi reali di salone</li>
+          <li>Protocolli, listini, piani promo inclusi</li>
+          <li>30 giorni gratis — nessuna carta richiesta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-buttons fade-in">
+      <a href="checkout.html" class="btn-primary-cta">SÌ, VOGLIO PROVARE HORO AI GRATIS →</a>
+      <a href="#" class="btn-secondary-cta">Ho delle domande — vorrei parlare con qualcuno</a>
+      <p class="cta-note">Prova gratuita 30 giorni. Nessuna carta richiesta.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="footer-brand">HORO AI — L'intelligenza artificiale per parrucchieri professionisti</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Termini e Condizioni</a>
+    </nav>
+    <p class="footer-copy">© 2026 HORO Cosmetics. Tutti i diritti riservati.</p>
+  </footer>
+
+  <script>
+    // ── Scroll fade-in ────────────────────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── Chat demo animation ───────────────────────────────────
+    const typing = document.getElementById('typing-funnel');
+    const aiResp = document.getElementById('resp-funnel');
+
+    const chatObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          chatObserver.unobserve(e.target);
+          setTimeout(() => {
+            typing.style.display = 'flex';
+            setTimeout(() => {
+              typing.style.display = 'none';
+              aiResp.style.display = 'block';
+              aiResp.style.opacity = '0';
+              aiResp.style.transition = 'opacity 0.6s';
+              requestAnimationFrame(() => { aiResp.style.opacity = '1'; });
+            }, 2400);
+          }, 600);
+        }
+      });
+    }, { threshold: 0.3 });
+    chatObserver.observe(document.querySelector('.chat-block'));
+  </script>
+</body>
+</html>

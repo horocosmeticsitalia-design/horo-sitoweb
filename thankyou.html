@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HORO AI — Ci sei dentro</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #0D0D0D;
+      --black-deep: #1A1A2E;
+      --gold:       #B8935A;
+      --gold-light: #D4B896;
+      --gold-hi:    #E0C992;
+      --cream:      #F5F0E8;
+      --grey-text:  #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ──────────────────────────────────────────── */
+    .site-header {
+      background: var(--black);
+      padding: 32px 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(184,147,90,0.15);
+    }
+    .logo { display: inline-flex; flex-direction: column; gap: 2px; text-decoration: none; }
+    .logo-horo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: rgba(245,240,232,0.5);
+      text-transform: uppercase;
+    }
+
+    /* ── MAIN ─────────────────────────────────────────────── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 24px 80px;
+      text-align: center;
+    }
+
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(184,147,90,0.1);
+      border: 1px solid rgba(184,147,90,0.35);
+      border-radius: 4px;
+      padding: 8px 18px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+      animation: fadeDown 0.6s ease forwards;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #4CAF50;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: rgba(245,240,232,0.7);
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 50px;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .video-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeDown 0.7s 0.3s ease both;
+    }
+
+    /* ── VIDEO PLACEHOLDER ───────────────────────────────── */
+    .video-wrap {
+      width: 100%;
+      max-width: 720px;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.5);
+      margin-bottom: 50px;
+      animation: fadeDown 0.7s 0.4s ease both;
+      cursor: pointer;
+    }
+    .video-inner {
+      aspect-ratio: 16 / 9;
+      background: var(--black-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      border: 1px solid rgba(184,147,90,0.2);
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .video-wrap:hover .video-inner { background: #1e1e35; }
+    .play-ring {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .video-wrap:hover .play-ring {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px rgba(184,147,90,0.35);
+    }
+    .play-icon {
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 12px 0 12px 22px;
+      border-color: transparent transparent transparent var(--gold);
+      margin-left: 4px;
+    }
+    .video-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+    }
+    .video-duration {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(245,240,232,0.5);
+      background: rgba(0,0,0,0.5);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    /* ── CTA ─────────────────────────────────────────────── */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeDown 0.7s 0.5s ease both;
+    }
+    .btn-continue {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 19px 56px;
+      border-radius: 4px;
+      transition: background 0.25s, transform 0.18s, box-shadow 0.25s;
+      box-shadow: 0 8px 28px rgba(184,147,90,0.25);
+    }
+    .btn-continue:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(184,147,90,0.35);
+    }
+    .btn-continue:active { transform: translateY(0); }
+    .cta-note {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.35);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── DIVIDER LINE ─────────────────────────────────────── */
+    .gold-line {
+      display: block;
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 40px;
+      animation: fadeDown 0.6s 0.15s ease both;
+    }
+
+    /* ── EMAIL REMINDER ──────────────────────────────────── */
+    .email-note {
+      margin-top: 60px;
+      padding: 24px 32px;
+      border: 1px solid rgba(184,147,90,0.2);
+      border-radius: 4px;
+      max-width: 480px;
+      text-align: left;
+      animation: fadeDown 0.7s 0.55s ease both;
+    }
+    .email-note h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .email-note p {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    .site-footer {
+      background: var(--black);
+      border-top: 1px solid rgba(184,147,90,0.1);
+      padding: 32px 40px;
+      text-align: center;
+    }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:0.85rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:10px; }
+    .footer-links { display:flex; justify-content:center; gap:24px; margin-bottom:10px; }
+    .footer-links a { font-size:0.72rem; color:#555; text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--gold-light); }
+    .footer-copy { font-size:0.7rem; color:#444; }
+
+    /* ── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .site-header { padding: 24px 20px; }
+      main { padding: 50px 20px 60px; }
+      .video-wrap { max-width: 100%; }
+      .btn-continue { padding: 17px 40px; }
+      .email-note { padding: 20px 22px; }
+      .site-footer { padding: 28px 20px; }
+      .footer-links { flex-direction: column; gap: 10px; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="HORO AI home">
+      <span class="logo-horo">HORO</span>
+      <span class="logo-sub">AI Assistant</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="confirm-badge">
+      <span class="badge-dot"></span>
+      Registrazione confermata
+    </div>
+
+    <h1>Perfetto,<br/>ci sei dentro.</h1>
+
+    <span class="gold-line" aria-hidden="true"></span>
+
+    <p class="hero-sub">
+      Tra pochi secondi ricevi un'email con il tuo accesso a HORO AI. Controlla anche la cartella spam se non la vedi entro 2 minuti.
+    </p>
+
+    <p class="video-intro">Ma prima — guarda questo video di 8 minuti.</p>
+
+    <div class="video-wrap" role="img" aria-label="Video introduttivo HORO AI — 8 minuti">
+      <div class="video-inner">
+        <div class="play-ring" aria-hidden="true">
+          <div class="play-icon"></div>
+        </div>
+        <span class="video-label">Video in arrivo</span>
+      </div>
+      <span class="video-duration">8:00</span>
+    </div>
+
+    <div class="cta-wrap">
+      <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); margin-bottom:6px; letter-spacing:0.04em;">
+        Ti spiego come HORO AI può cambiare il modo in cui lavori in salone.
+      </p>
+      <a href="funnel.html" class="btn-continue">CONTINUA →</a>
+      <span class="cta-note">Ci vogliono meno di 5 minuti</span>
+    </div>
+
+    <div class="email-note">
+      <h3>Controlla la tua email</h3>
+      <p>Ti abbiamo inviato un link di accesso. Se non lo trovi nella posta in arrivo, verifica la cartella spam o promozioni.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">HORO AI — L'intelligenza artificiale per parrucchieri professionisti</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Termini e Condizioni</a>
+    </nav>
+    <p class="footer-copy">© 2026 HORO Cosmetics. Tutti i diritti riservati.</p>
+  </footer>
+
+</body>
+</html>

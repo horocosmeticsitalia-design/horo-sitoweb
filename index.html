@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HORO AI — L'intelligenza artificiale per parrucchieri professionisti</title>
+  <meta name="description" content="HORO AI è il chatbot AI verticale per parrucchieri professionisti. Formule colore in grammi, correzioni, piani promo — in 5 secondi, 24/7." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #0D0D0D;
+      --black-deep:  #1A1A2E;
+      --gold:        #B8935A;
+      --gold-light:  #D4B896;
+      --gold-hi:     #E0C992;
+      --cream:       #F5F0E8;
+      --cream-soft:  #F8F6F2;
+      --white:       #FFFFFF;
+      --grey-text:   #888888;
+      --grey-border: #CCCCCC;
+      --grey-dark:   #555555;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; }
+
+    /* ── HEADER ──────────────────────────────────────────── */
+    .site-header {
+      background: var(--black);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-decoration: none;
+    }
+    .logo-horo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: 0.05em;
+    }
+    .logo-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      background: var(--white);
+      border-top: 3px solid var(--gold);
+      padding: 80px 40px 60px;
+      text-align: center;
+    }
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.2;
+      color: var(--black);
+      max-width: 840px;
+      margin: 0 auto 28px;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--gold);
+      font-weight: 500;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* ── FORM + WIDGET ───────────────────────────────────── */
+    .form-widget-section {
+      background: var(--cream-soft);
+      padding: 70px 40px;
+    }
+    .fw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1080px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .form-col h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .form-col p {
+      font-size: 0.9rem;
+      color: var(--grey-dark);
+      margin-bottom: 28px;
+    }
+    .horo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+    }
+    .form-group input {
+      border: 1px solid var(--grey-border);
+      border-radius: 3px;
+      padding: 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--black);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input::placeholder { color: #BBBBBB; }
+    .form-group input:focus { border-color: var(--gold); }
+    .btn-submit {
+      margin-top: 6px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      padding: 17px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+      width: 100%;
+    }
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+    .form-disclaimer {
+      font-size: 0.77rem;
+      color: var(--grey-text);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ── CHAT WIDGET ─────────────────────────────────────── */
+    .chat-widget {
+      background: var(--black-deep);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .chat-topbar {
+      background: #111123;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(184,147,90,0.2);
+    }
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hi) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chat-avatar span {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--black);
+    }
+    .chat-info { flex: 1; }
+    .chat-info strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+    .chat-status {
+      font-size: 0.7rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4CAF50;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    .chat-body {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 340px;
+    }
+    .chat-ts {
+      text-align: center;
+      font-size: 0.65rem;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bubble {
+      max-width: 85%;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      background: #2C2C40;
+      color: var(--cream);
+    }
+    .bubble-ai {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--cream);
+    }
+    .bubble-ai .ai-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .formula-block { display: flex; flex-direction: column; gap: 5px; }
+    .formula-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .formula-row .label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+    .formula-row .val {
+      font-size: 0.82rem;
+      color: var(--cream);
+    }
+    .formula-divider {
+      border: none;
+      border-top: 1px solid rgba(184,147,90,0.25);
+      margin: 6px 0;
+    }
+    .bubble-ai .warning {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+    .typing-dots {
+      align-self: flex-start;
+      display: flex;
+      gap: 5px;
+      padding: 12px 16px;
+      background: transparent;
+      border: 1px solid rgba(184,147,90,0.3);
+      border-radius: 6px;
+    }
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: bounce 1.2s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+    /* ── BENEFITS ─────────────────────────────────────────── */
+    .benefits {
+      background: var(--black);
+      padding: 80px 40px;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .benefit-item { text-align: center; }
+    .benefit-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .benefit-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+    .benefit-desc {
+      font-size: 0.87rem;
+      color: var(--cream);
+      line-height: 1.65;
+      opacity: 0.85;
+    }
+
+    /* ── SOCIAL PROOF ─────────────────────────────────────── */
+    .social-proof {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+    .sp-inner {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .sp-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 50px;
+    }
+    .testimonial {
+      border-left: 3px solid var(--gold);
+      padding: 28px 32px;
+      background: var(--cream-soft);
+      margin-bottom: 28px;
+      border-radius: 0 4px 4px 0;
+    }
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      line-height: 1.6;
+      color: var(--black);
+      margin-bottom: 18px;
+    }
+    .testimonial-quote::before { content: '"'; color: var(--gold); font-size: 1.4em; line-height: 0; vertical-align: -0.3em; margin-right: 2px; }
+    .testimonial-quote::after  { content: '"'; color: var(--gold); font-size: 1.4em; line-height: 0; vertical-align: -0.3em; margin-left:  2px; }
+    .testimonial-author {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+    }
+    .sp-reach {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.9rem;
+      color: var(--grey-dark);
+      font-style: italic;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    .site-footer {
+      background: var(--black);
+      padding: 40px;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 14px; }
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--grey-text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy { font-size: 0.72rem; color: #555; }
+
+    /* ── FADE-IN ──────────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .site-header { padding: 0 20px; }
+      .hero { padding: 54px 24px 44px; }
+      .form-widget-section { padding: 50px 24px; }
+      .fw-grid { grid-template-columns: 1fr; gap: 40px; }
+      .benefits { padding: 60px 24px; }
+      .benefits-grid { grid-template-columns: 1fr; gap: 36px; }
+      .social-proof { padding: 60px 24px; }
+      .testimonial { padding: 22px 22px; }
+      .site-footer { padding: 36px 24px; }
+      .footer-links { flex-direction: column; gap: 10px; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="HORO AI">
+      <span class="logo-horo">HORO</span>
+      <span class="logo-sub">AI Assistant</span>
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-headline fade-in">
+      Hai una cliente in poltrona con un viraggio impossibile. Apri WhatsApp. Nessuno risponde. E adesso?
+    </h1>
+    <p class="hero-sub fade-in">
+      C'è un'alternativa. Si chiama HORO AI — ed è il collega senior che risponde in 5 secondi. 24 ore su 24. Con la formula in grammi.
+    </p>
+  </section>
+
+  <!-- FORM + WIDGET -->
+  <section class="form-widget-section">
+    <div class="fw-grid">
+
+      <!-- FORM COLUMN -->
+      <div class="form-col fade-in">
+        <h2>Prova HORO AI gratis per 30 giorni</h2>
+        <p>Nessun costo. Nessuna carta di credito. Accesso immediato.</p>
+        <form class="horo-form" id="optin-form" novalidate>
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Il tuo nome" autocomplete="given-name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tua@email.it" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Telefono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+39 333 123 4567" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="salone">Nome Salone</label>
+            <input type="text" id="salone" name="salone" placeholder="Il nome del tuo salone" />
+          </div>
+          <button type="submit" class="btn-submit">VOGLIO PROVARE GRATIS →</button>
+          <p class="form-disclaimer">Accesso immediato. Puoi smettere quando vuoi.</p>
+        </form>
+      </div>
+
+      <!-- CHAT WIDGET -->
+      <div class="chat-widget fade-in" role="img" aria-label="Demo conversazione con HORO AI">
+        <div class="chat-topbar">
+          <div class="chat-avatar"><span>H</span></div>
+          <div class="chat-info">
+            <strong>HORO AI</strong>
+            <div class="chat-status">
+              <span class="status-dot"></span>
+              Sempre disponibile
+            </div>
+          </div>
+        </div>
+        <div class="chat-body" id="chat-demo">
+          <div class="chat-ts">Oggi — 22:47</div>
+          <!-- user msg -->
+          <div class="bubble bubble-user">
+            Cliente base 4, 3 decolorazioni, vuole biondo freddo cenere. Capello poroso. Cosa uso?
+          </div>
+          <!-- ai typing -->
+          <div class="typing-dots" id="typing-dots" aria-label="HORO AI sta scrivendo...">
+            <span></span><span></span><span></span>
+          </div>
+          <!-- ai response (hidden initially) -->
+          <div class="bubble bubble-ai" id="ai-response" style="display:none;">
+            <div class="ai-label">HORO AI — Risposta tecnica</div>
+            <div class="formula-block">
+              <div class="formula-row">
+                <span class="label">Colore base</span>
+                <span class="val">10.1 + 10.11 — 30g + 20g</span>
+              </div>
+              <hr class="formula-divider" />
+              <div class="formula-row">
+                <span class="label">Ossidante</span>
+                <span class="val">9 vol (3%) — 100g</span>
+              </div>
+              <div class="formula-row">
+                <span class="label">Posa</span>
+                <span class="val">25 min — senza calore</span>
+              </div>
+              <hr class="formula-divider" />
+              <div class="formula-row">
+                <span class="label">Pre-trat.</span>
+                <span class="val">Olaplex n°1 — 2 pump su capello asciutto</span>
+              </div>
+              <div class="formula-row">
+                <span class="label">Risciacquo</span>
+                <span class="val">Maschera proteica 5 min prima dell'asciugatura</span>
+              </div>
+            </div>
+            <p class="warning">⚠ Capello poroso: non superare 25 min. Se tira al cenere scuro, riduci 10.11 a 15g.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <div class="benefits-grid">
+      <div class="benefit-item fade-in">
+        <span class="benefit-icon">⚡</span>
+        <h3 class="benefit-title">Formula in grammi in 5 secondi</h3>
+        <p class="benefit-desc">Niente ricerche, niente attese. HORO AI ti dà la formula completa — ossidante, tempi, passaggi — nel tempo che ci vuole a scrivere la domanda.</p>
+      </div>
+      <div class="benefit-item fade-in">
+        <span class="benefit-icon">🧠</span>
+        <h3 class="benefit-title">Addestrata su casi reali di salone</h3>
+        <p class="benefit-desc">Non è Wikipedia. È un sistema addestrato su centinaia di casi concreti: biondi complessi, correzioni colore, capelli danneggiati, viraggi difficili.</p>
+      </div>
+      <div class="benefit-item fade-in">
+        <span class="benefit-icon">🕐</span>
+        <h3 class="benefit-title">Disponibile 24/7, senza attese</h3>
+        <p class="benefit-desc">Il tuo collega esperto non è sempre disponibile. Il tecnico del brand risponde il giorno dopo. HORO AI risponde adesso — alle 8 di mattina come alle 10 di sera.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof">
+    <div class="sp-inner">
+      <p class="sp-label">Chi lo usa già</p>
+
+      <blockquote class="testimonial fade-in">
+        <p class="testimonial-quote">Ho chiesto a HORO AI come gestire una correzione colore che mi avrebbe preso mezz'ora di ricerche. Mi ha risposto in 10 secondi con la formula esatta. Prima passavo a intuito — adesso ho la certezza.</p>
+        <footer class="testimonial-author">Marco F. — Parrucchiere, Milano</footer>
+      </blockquote>
+
+      <blockquote class="testimonial fade-in">
+        <p class="testimonial-quote">Avevo una cliente con un biondo ossigenato sulle punte e base 5. Ho descritto il caso a HORO AI e mi ha dato un piano in tre step con le formule. Risultato perfetto al primo tentativo.</p>
+        <footer class="testimonial-author">Silvia R. — Titolare, Bologna</footer>
+      </blockquote>
+
+      <p class="sp-reach fade-in">Già usato da parrucchieri in Lombardia, Emilia-Romagna e Veneto.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="footer-brand">HORO AI — L'intelligenza artificiale per parrucchieri professionisti</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Termini e Condizioni</a>
+    </nav>
+    <p class="footer-copy">© 2026 HORO Cosmetics. Tutti i diritti riservati.</p>
+  </footer>
+
+  <script>
+    // ── Scroll fade-in ────────────────────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── Chat demo animation ───────────────────────────────────
+    const typing = document.getElementById('typing-dots');
+    const aiResp = document.getElementById('ai-response');
+    function runChatDemo() {
+      typing.style.display = 'flex';
+      aiResp.style.display = 'none';
+      setTimeout(() => {
+        typing.style.display = 'none';
+        aiResp.style.display = 'block';
+        aiResp.style.opacity = '0';
+        aiResp.style.transition = 'opacity 0.5s';
+        requestAnimationFrame(() => { aiResp.style.opacity = '1'; });
+      }, 2200);
+    }
+    // Run on load then repeat
+    runChatDemo();
+    setInterval(() => {
+      aiResp.style.display = 'none';
+      typing.style.display = 'none';
+      setTimeout(runChatDemo, 1000);
+    }, 14000);
+
+    // ── Form submit ───────────────────────────────────────────
+    document.getElementById('optin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome  = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!nome || !email) {
+        alert('Per favore compila nome e email per continuare.');
+        return;
+      }
+      window.location.href = 'thankyou.html';
+    });
+  </script>
+</body>
+</html>

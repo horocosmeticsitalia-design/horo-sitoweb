@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HORO AI — Attiva la tua prova gratuita</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #0D0D0D;
+      --black-deep:  #1A1A2E;
+      --gold:        #B8935A;
+      --gold-light:  #D4B896;
+      --gold-hi:     #E0C992;
+      --cream:       #F5F0E8;
+      --cream-soft:  #F8F6F2;
+      --white:       #FFFFFF;
+      --grey-text:   #888888;
+      --grey-border: #D0D0D0;
+      --grey-light:  #F2F2F2;
+      --grey-dark:   #555555;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); -webkit-font-smoothing: antialiased; }
+
+    /* ── HEADER ──────────────────────────────────────────── */
+    .site-header {
+      background: var(--black);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      border-bottom: 1px solid rgba(184,147,90,0.15);
+    }
+    .logo { display:flex; flex-direction:column; gap:1px; text-decoration:none; }
+    .logo-horo { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.6rem; color:var(--gold); line-height:1; letter-spacing:0.05em; }
+    .logo-sub { font-size:0.6rem; letter-spacing:0.3em; color:var(--cream); text-transform:uppercase; font-weight:400; }
+    .header-secure {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.06em;
+    }
+    .lock-icon { font-size: 0.8rem; }
+
+    /* ── PROGRESS INDICATOR ──────────────────────────────── */
+    .progress-bar {
+      background: var(--cream-soft);
+      border-bottom: 1px solid var(--grey-border);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+    }
+    .step.active { color: var(--gold); }
+    .step.done { color: var(--grey-dark); }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 600;
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+    }
+    .step.active .step-num { background: var(--gold); border-color: var(--gold); color: var(--black); }
+    .step.done .step-num { background: var(--grey-dark); border-color: var(--grey-dark); color: var(--white); }
+    .step-sep { width: 32px; height: 1px; background: var(--grey-border); margin: 0 6px; }
+
+    /* ── CHECKOUT GRID ───────────────────────────────────── */
+    .checkout-outer {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 56px 40px 80px;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    /* ── LEFT COLUMN ─────────────────────────────────────── */
+    .offer-col {}
+    .offer-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--black);
+      line-height: 1.22;
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Offer box */
+    .offer-box {
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .offer-box-header {
+      background: var(--black);
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .offer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .offer-badge {
+      background: rgba(184,147,90,0.15);
+      border: 1px solid rgba(184,147,90,0.4);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .offer-box-body { padding: 24px 28px; background: var(--white); }
+    .offer-features { list-style: none; padding: 0; margin-bottom: 20px; }
+    .offer-features li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #2a2a2a;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .offer-features li:last-child { border-bottom: none; }
+    .check-icon {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(184,147,90,0.1);
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.62rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .offer-pricing {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 8px;
+    }
+    .price-free {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .price-then {
+      font-size: 0.8rem;
+      color: var(--grey-text);
+    }
+
+    /* Guarantee box */
+    .guarantee-box {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--cream-soft);
+      border: 1px solid var(--grey-border);
+      border-radius: 4px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .shield-wrap {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(184,147,90,0.1);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .guarantee-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .guarantee-text p {
+      font-size: 0.82rem;
+      color: var(--grey-dark);
+      line-height: 1.6;
+    }
+
+    /* Testimonial mini */
+    .testi-mini {
+      padding: 20px 24px;
+      border-left: 3px solid var(--gold);
+      background: var(--cream-soft);
+      border-radius: 0 4px 4px 0;
+    }
+    .testi-mini blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .testi-mini blockquote::before { content:'"'; color:var(--gold); }
+    .testi-mini blockquote::after  { content:'"'; color:var(--gold); }
+    .testi-mini-author { font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--grey-dark); }
+
+    /* ── RIGHT COLUMN (FORM) ─────────────────────────────── */
+    .payment-col {
+      position: sticky;
+      top: 80px;
+    }
+    .payment-box {
+      border: 1px solid var(--grey-border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .payment-box-header {
+      background: var(--black);
+      padding: 20px 28px;
+    }
+    .payment-box-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .payment-box-header p {
+      font-size: 0.72rem;
+      color: rgba(245,240,232,0.45);
+      letter-spacing: 0.04em;
+    }
+    .payment-form {
+      padding: 28px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-group label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+    }
+    .field-group input {
+      border: 1px solid var(--grey-border);
+      border-radius: 3px;
+      padding: 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .field-group input::placeholder { color: #BBBBBB; }
+    .field-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,147,90,0.12);
+    }
+    .fields-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card-number-wrap {
+      position: relative;
+    }
+    .card-number-wrap input { padding-right: 52px; }
+    .card-icons {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .card-dot {
+      width: 24px; height: 16px;
+      border-radius: 2px;
+      background: var(--grey-light);
+      border: 1px solid var(--grey-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.5rem; color: var(--grey-text); font-weight: 600;
+    }
+
+    .field-divider {
+      border: none;
+      border-top: 1px solid var(--grey-light);
+      margin: 4px 0;
+    }
+
+    .btn-activate {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 4px;
+      padding: 18px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.25s, transform 0.18s, box-shadow 0.25s;
+      box-shadow: 0 6px 22px rgba(184,147,90,0.25);
+      margin-top: 4px;
+    }
+    .btn-activate:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(184,147,90,0.35);
+    }
+    .btn-activate:active { transform: translateY(0); }
+
+    .security-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      color: var(--grey-text);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .security-note .lock { font-size: 0.8rem; }
+
+    /* ── SECURITY BADGES ─────────────────────────────────── */
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 28px;
+      background: var(--grey-light);
+      border-top: 1px solid var(--grey-border);
+      flex-wrap: wrap;
+    }
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+    }
+    .badge-icon { font-size: 0.85rem; }
+
+    /* ── NOTICE STRIP ─────────────────────────────────────── */
+    .notice-strip {
+      background: rgba(184,147,90,0.07);
+      border: 1px solid rgba(184,147,90,0.25);
+      border-radius: 4px;
+      padding: 13px 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 2px;
+    }
+    .notice-strip .icon { font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+    .notice-strip p { font-size: 0.78rem; color: var(--grey-dark); line-height: 1.55; }
+    .notice-strip p strong { color: var(--black); }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    .site-footer { background:var(--black); padding:40px; text-align:center; border-top:1px solid rgba(184,147,90,0.1); }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:0.95rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:14px; }
+    .footer-links { display:flex; justify-content:center; gap:24px; margin-bottom:14px; }
+    .footer-links a { font-size:0.75rem; color:var(--grey-text); text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--gold-light); }
+    .footer-copy { font-size:0.72rem; color:#555; }
+
+    /* ── FADE-IN ──────────────────────────────────────────── */
+    .fade-in { opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .checkout-grid { grid-template-columns: 1fr; gap: 36px; }
+      .payment-col { position: static; }
+    }
+    @media (max-width: 768px) {
+      .site-header { padding:0 20px; }
+      .progress-bar { padding:12px 20px; gap:4px; }
+      .step-sep { width:20px; }
+      .step span:not(.step-num) { display:none; }
+      .checkout-outer { padding:40px 20px 60px; }
+      .offer-box-header { flex-direction:column; gap:8px; align-items:flex-start; }
+      .offer-box-body { padding:20px 20px; }
+      .payment-form { padding:22px 20px; }
+      .fields-row { grid-template-columns:1fr; }
+      .site-footer { padding:36px 20px; }
+      .footer-links { flex-direction:column; gap:10px; align-items:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="HORO AI home">
+      <span class="logo-horo">HORO</span>
+      <span class="logo-sub">AI Assistant</span>
+    </a>
+    <div class="header-secure" aria-label="Pagamento sicuro">
+      <span class="lock-icon">&#128274;</span>
+      Pagamento sicuro
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <nav class="progress-bar" aria-label="Stato ordine">
+    <div class="step done">
+      <span class="step-num">&#10003;</span>
+      <span>Registrazione</span>
+    </div>
+    <div class="step-sep" aria-hidden="true"></div>
+    <div class="step done">
+      <span class="step-num">&#10003;</span>
+      <span>Informazioni</span>
+    </div>
+    <div class="step-sep" aria-hidden="true"></div>
+    <div class="step active" aria-current="step">
+      <span class="step-num">3</span>
+      <span>Attivazione</span>
+    </div>
+  </nav>
+
+  <!-- MAIN CHECKOUT -->
+  <main class="checkout-outer">
+    <div class="checkout-grid">
+
+      <!-- ── LEFT: OFFER SUMMARY ──────────────────────────── -->
+      <div class="offer-col">
+        <h1 class="offer-headline fade-in">
+          Sei a un passo.<br/>Attiva HORO AI gratis<br/>per 30 giorni.
+        </h1>
+
+        <!-- Offer Box -->
+        <div class="offer-box fade-in">
+          <div class="offer-box-header">
+            <span class="offer-name">HORO AI Pro</span>
+            <span class="offer-badge">Prova 30 giorni</span>
+          </div>
+          <div class="offer-box-body">
+            <ul class="offer-features">
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Risposte tecniche illimitate</strong> — formule colore in grammi, correzioni, trattamenti e viraggi</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Piani operativi step by step</strong> — con ossidante, tempi di posa e avvertenze per ogni caso</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Idee promo, listini e gestione agenda</strong> — supporto business oltre che tecnico</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Disponibile 24/7</strong> — risponde sempre, anche fuori orario</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Aggiornamenti continui</strong> — nuove casistiche aggiunte ogni settimana</span>
+              </li>
+            </ul>
+            <div class="offer-pricing">
+              <span class="price-free">Gratis</span>
+              <span class="price-then">per 30 giorni, poi €29,90/mese — cancelli quando vuoi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guarantee -->
+        <div class="guarantee-box fade-in">
+          <div class="shield-wrap" aria-hidden="true">&#128737;</div>
+          <div class="guarantee-text">
+            <h3>Garanzia Zero Rischio</h3>
+            <p>Hai 30 giorni per provare HORO AI senza nessun rischio. Non ti convince? Cancelli con un click, senza domande e senza costi. Nessun addebito finché non sei sicuro.</p>
+          </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="testi-mini fade-in">
+          <blockquote>Ero scettica, ma ho provato e dopo 3 giorni non potevo più farne a meno. Vale ogni centesimo — e il primo mese è gratis, quindi non rischi niente.</blockquote>
+          <p class="testi-mini-author">Chiara L. — Parrucchiera, Torino</p>
+        </div>
+      </div>
+
+      <!-- ── RIGHT: PAYMENT FORM ──────────────────────────── -->
+      <div class="payment-col">
+        <div class="payment-box fade-in">
+          <div class="payment-box-header">
+            <h2>Dati di pagamento</h2>
+            <p>Nessun addebito per 30 giorni</p>
+          </div>
+          <form class="payment-form" id="checkout-form" novalidate>
+
+            <!-- Notice -->
+            <div class="notice-strip">
+              <span class="icon" aria-hidden="true">&#128274;</span>
+              <p><strong>Nessun addebito oggi.</strong> Inserisci i dati per attivare la prova. Ti avviseremo 3 giorni prima della fine del periodo gratuito.</p>
+            </div>
+
+            <div class="field-group">
+              <label for="email-pay">Email</label>
+              <input type="email" id="email-pay" name="email" placeholder="tua@email.it" autocomplete="email" required />
+            </div>
+
+            <hr class="field-divider" aria-hidden="true" />
+
+            <div class="field-group">
+              <label for="card-name">Nome sulla carta</label>
+              <input type="text" id="card-name" name="card-name" placeholder="Mario Rossi" autocomplete="cc-name" required />
+            </div>
+
+            <div class="field-group">
+              <label for="card-number">Numero carta</label>
+              <div class="card-number-wrap">
+                <input
+                  type="text"
+                  id="card-number"
+                  name="card-number"
+                  placeholder="1234 5678 9012 3456"
+                  autocomplete="cc-number"
+                  inputmode="numeric"
+                  maxlength="19"
+                  required
+                />
+                <div class="card-icons" aria-hidden="true">
+                  <div class="card-dot">VISA</div>
+                  <div class="card-dot">MC</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fields-row">
+              <div class="field-group">
+                <label for="card-exp">Scadenza</label>
+                <input type="text" id="card-exp" name="card-exp" placeholder="MM / AA" autocomplete="cc-exp" maxlength="7" required />
+              </div>
+              <div class="field-group">
+                <label for="card-cvc">CVC</label>
+                <input type="text" id="card-cvc" name="card-cvc" placeholder="123" autocomplete="cc-csc" inputmode="numeric" maxlength="4" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-activate">
+              ATTIVA LA MIA PROVA GRATUITA →
+            </button>
+
+            <div class="security-note">
+              <span class="lock" aria-hidden="true">&#128274;</span>
+              <span>Pagamento sicuro con Stripe. I tuoi dati sono crittografati con SSL 256-bit. Nessun addebito per 30 giorni.</span>
+            </div>
+
+          </form>
+
+          <!-- Badges -->
+          <div class="badges-row" role="list" aria-label="Certificazioni di sicurezza">
+            <div class="badge-item" role="listitem">
+              <span class="badge-icon" aria-hidden="true">&#128737;</span>
+              SSL Sicuro
+            </div>
+            <div class="badge-item" role="listitem">
+              <span class="badge-icon" aria-hidden="true">&#9989;</span>
+              Stripe
+            </div>
+            <div class="badge-item" role="listitem">
+              <span class="badge-icon" aria-hidden="true">&#128274;</span>
+              PCI DSS
+            </div>
+            <div class="badge-item" role="listitem">
+              <span class="badge-icon" aria-hidden="true">&#128260;</span>
+              Zero Rischio
+            </div>
+          </div>
+        </div>
+
+        <!-- Small FAQ below form -->
+        <div style="margin-top:20px; padding:0 4px;">
+          <details style="margin-bottom:10px; border-bottom:1px solid var(--grey-border); padding-bottom:10px;">
+            <summary style="font-size:0.82rem; font-weight:500; color:var(--grey-dark); cursor:pointer; list-style:none; display:flex; justify-content:space-between;">
+              Quando inizia il pagamento?
+              <span style="color:var(--gold); font-size:1rem; line-height:1;">+</span>
+            </summary>
+            <p style="font-size:0.78rem; color:var(--grey-text); line-height:1.6; margin-top:8px; padding-left:2px;">Solo dopo 30 giorni di prova gratuita. Ti invieremo un reminder 3 giorni prima, così puoi decidere in piena tranquillità.</p>
+          </details>
+          <details style="margin-bottom:10px; border-bottom:1px solid var(--grey-border); padding-bottom:10px;">
+            <summary style="font-size:0.82rem; font-weight:500; color:var(--grey-dark); cursor:pointer; list-style:none; display:flex; justify-content:space-between;">
+              Posso cancellare in qualsiasi momento?
+              <span style="color:var(--gold); font-size:1rem; line-height:1;">+</span>
+            </summary>
+            <p style="font-size:0.78rem; color:var(--grey-text); line-height:1.6; margin-top:8px; padding-left:2px;">Sì. Con un click, dal tuo pannello. Nessuna procedura complessa, nessuna email da inviare.</p>
+          </details>
+          <details>
+            <summary style="font-size:0.82rem; font-weight:500; color:var(--grey-dark); cursor:pointer; list-style:none; display:flex; justify-content:space-between;">
+              I miei dati carta sono al sicuro?
+              <span style="color:var(--gold); font-size:1rem; line-height:1;">+</span>
+            </summary>
+            <p style="font-size:0.78rem; color:var(--grey-text); line-height:1.6; margin-top:8px; padding-left:2px;">Utilizziamo Stripe, lo standard di settore per i pagamenti online. I dati della tua carta non passano mai dai nostri server — vanno direttamente a Stripe con crittografia SSL 256-bit.</p>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="footer-brand">HORO AI — L'intelligenza artificiale per parrucchieri professionisti</p>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Termini e Condizioni</a>
+    </nav>
+    <p class="footer-copy">© 2026 HORO Cosmetics. Tutti i diritti riservati.</p>
+  </footer>
+
+  <script>
+    // ── Scroll fade-in ────────────────────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => obs.observe(el));
+
+    // ── Card number formatting ────────────────────────────────
+    const cardInput = document.getElementById('card-number');
+    cardInput.addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').slice(0, 16);
+      this.value = val.match(/.{1,4}/g)?.join(' ') || val;
+    });
+
+    // ── Expiry formatting ─────────────────────────────────────
+    const expInput = document.getElementById('card-exp');
+    expInput.addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').slice(0, 4);
+      if (val.length >= 3) { val = val.slice(0,2) + ' / ' + val.slice(2); }
+      this.value = val;
+    });
+
+    // ── Form submit ───────────────────────────────────────────
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-pay').value.trim();
+      const name  = document.getElementById('card-name').value.trim();
+      const card  = document.getElementById('card-number').value.replace(/\s/g, '');
+      const exp   = document.getElementById('card-exp').value.trim();
+      const cvc   = document.getElementById('card-cvc').value.trim();
+
+      if (!email || !name || card.length < 16 || !exp || !cvc) {
+        alert('Per favore compila tutti i campi per continuare.');
+        return;
+      }
+      // Placeholder: in produzione qui si chiamerebbe l'API Stripe
+      const btn = this.querySelector('.btn-activate');
+      btn.textContent = 'ATTIVAZIONE IN CORSO...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+    });
+
+    // ── Details toggle icon ───────────────────────────────────
+    document.querySelectorAll('details').forEach(d => {
+      d.addEventListener('toggle', function() {
+        const icon = this.querySelector('summary span');
+        if (icon) icon.textContent = this.open ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
